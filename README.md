@@ -48,6 +48,8 @@ refuses to overwrite an existing file. The app loads
 `phishing_model.json` next to `app.py`; keep that filename for the documented
 run command.
 
+![Real phishing demo training output](assets/phishing-terminal.svg)
+
 The Flask development server is for local demonstration only. Do not expose it
 to a public network or deploy it as a production service.
 
