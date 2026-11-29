@@ -1,30 +1,66 @@
-# 🛡️ AI-Phishing-Email-Detector
+# Phishing Text Classification Demo
 
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=flat-square&logo=python)
-![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
-![Security](https://img.shields.io/badge/Focus-Email%20Security%20%2F%20AI-red?style=flat-square)
+This repository is a small, local demonstration of a text classifier. It
+trains a simple multinomial Naive Bayes model on a few synthetic examples and
+serves a local form with Flask. It is **not** a reliable phishing detector,
+email gateway, header analyzer, or security product. It has not been evaluated
+on representative real-world mail and must not be used to make security
+decisions.
 
-**AI-powered phishing email detection system using natural language processing and machine learning.**
+The model is stored as validated JSON. The app does not load pickle files or
+accept uploaded model artifacts. The training and holdout examples are
+synthetic and deliberately tiny; printed holdout counts are illustrative only,
+not a performance claim.
 
----
+## Requirements
 
-## 🎯 Overview
-**AI-Phishing-Email-Detector** is an intelligent security solution built to safeguard users from malicious phishing campaigns. By leveraging Natural Language Processing (NLP) and machine learning classifiers, it analyzes the content, headers, and linguistic patterns of incoming emails to accurately flag and filter out social engineering threats.
+- Python 3.9+
+- Flask 3.1+
 
----
+The classifier, trainer, and tests otherwise use only the Python standard
+library. No dependencies are installed by this repository's tests.
 
-## ✨ Key Features
-- **Smart Text Analysis:** Uses NLP techniques (TF-IDF / Vectorization) to process email body text and detect suspicious keywords.
-- **Machine Learning Classification:** Trained models classify emails into legitimate or phishing categories with high accuracy.
-- **Header Inspection:** Scans metadata and sender information to spot anomalies and spoofed domains.
-- **Fast Evaluation:** Provides rapid classification and risk scoring for email samples.
+## Windows setup and local run
 
----
+From the repository directory, create and activate a virtual environment, then
+install the declared web dependency:
 
-## ⚙️ Installation
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
 
-1. **Clone the repository:**
-   ```bash
-   git clone [https://github.com/houssainjacoum91-hue/AI-Phishing-Email-Detector.git](https://github.com/houssainjacoum91-hue/AI-Phishing-Email-Detector.git)
-   cd AI-Phishing-Email-Detector
-   
+Train a new local model and start the development server:
+
+```powershell
+python train.py --output phishing_model.json
+python app.py
+```
+
+Open `http://127.0.0.1:5000`. The trainer requires an explicit output path and
+refuses to overwrite an existing file. The app loads
+`phishing_model.json` next to `app.py`; keep that filename for the documented
+run command.
+
+The Flask development server is for local demonstration only. Do not expose it
+to a public network or deploy it as a production service.
+
+## Tests
+
+Run the dependency-free tests with:
+
+```powershell
+python -m unittest discover -s tests -v
+```
+
+Classifier, JSON-model, training, and input-validation tests run with the
+standard library. HTTP route tests run when Flask is already installed; they
+are skipped otherwise. Dependencies are not installed automatically.
+
+## Privacy and limitations
+
+Use synthetic text only. Do not paste private or sensitive email into the demo.
+The model sees text only; it does not inspect headers, links, sender identity,
+attachments, or external reputation feeds. Its labels can be wrong, and the
+synthetic examples do not represent real-world performance.
