@@ -12,6 +12,11 @@ accept uploaded model artifacts. The training and holdout examples are
 synthetic and deliberately tiny; printed holdout counts are illustrative only,
 not a performance claim.
 
+## Scope
+
+This project provides a local text classifier and Flask form. It does not
+process email headers, attachments, sender reputation, or real email traffic.
+
 ## Requirements
 
 - Python 3.9+
